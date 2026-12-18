@@ -30,8 +30,6 @@ import {
 } from './data/brandData';
 import {
   ArvandLogoBadge,
-  VintageVolleyballDiagram,
-  ConstructionGridDiagram,
   ClearSpaceDiagram,
 } from './components/BrandMark';
 import { Lightbox, type LightboxItem } from './components/Lightbox';
@@ -60,6 +58,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('overview');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [kitFilter, setKitFilter] = useState<'all' | 'set-a' | 'set-b'>('all');
+  const [logoSurface, setLogoSurface] = useState<'white' | 'dark' | 'navy'>('white');
   const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null);
   const [sampleText, setSampleText] = useState('');
 
@@ -579,22 +578,36 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--surface-border)]">
-                {/* Left Half: Vintage Volleyball Rotated */}
-                <div className="p-8 bg-white dark:bg-[#161923] flex flex-col items-center justify-center gap-4">
-                  <div className="w-60 h-60 sm:w-64 sm:h-64">
-                    <VintageVolleyballDiagram />
+                {/* Left Half: Official Flat Vector Emblem */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxItem({
+                      title: 'Arvand Academy — Official Vector Emblem',
+                      subtitle: 'Master Flat Vector (Arvand - Final.svg)',
+                      src: '/assets/brand/arvand-logo.svg',
+                    })
+                  }
+                  className="p-8 bg-white flex flex-col items-center justify-center gap-4 cursor-pointer group"
+                >
+                  <div className="w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center">
+                    <img
+                      src="/assets/brand/arvand-logo.svg"
+                      alt="Arvand Academy Official Vector Emblem"
+                      className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                    />
                   </div>
                   <div className="text-center space-y-1">
                     <p className="font-mono text-[11px] uppercase tracking-wider text-[#EA580C]">
-                      {lang === 'en' ? 'CLASSIC PANEL ORIENTATION' : 'چیدمان پنل توپ کلاسیک'}
+                      {lang === 'en' ? 'MASTER VECTOR EMBLEM' : 'نسخه وکتور رسمی نشان'}
                     </p>
-                    <p className="text-xs text-[var(--text-secondary)] max-w-xs">
+                    <p className="text-xs text-[#4B5563] max-w-xs">
                       {lang === 'en'
-                        ? 'Deep navy upper arch aligned with warm orange & blue curved lower panels.'
-                        : 'قوس بالایی سرمه‌ای در هماهنگی با پنل‌های منحنی نارنجی و آبی در بخش پایینی.'}
+                        ? 'Vintage volleyball panel arcs evolved into Deep Navy (#1E1B4B) & Energetic Orange (#EA580C).'
+                        : 'قوس‌های پنل توپ کلاسیک والیبال تکامل‌یافته در سرمه‌ای عمیق (#1E1B4B) و نارنجی پرانرژی (#EA580C).'}
                     </p>
                   </div>
-                </div>
+                </button>
 
                 {/* Right Half: Finished Embroidered Emblem */}
                 <button
@@ -765,20 +778,24 @@ export default function App() {
               </p>
             </div>
 
-            {/* Monochrome Construction Grid Card */}
+            {/* Official Monochrome Construction Grid Card */}
             <div className="surface-card overflow-hidden">
               <button
                 type="button"
                 onClick={() =>
                   setLightboxItem({
-                    title: 'Arvand Academy — Minimal Concentric Arcs & Tangents Grid',
-                    subtitle: 'Monochrome #6B7280 (50% Opacity) · Pure White Canvas',
-                    customNode: <ConstructionGridDiagram className="w-full h-auto" />,
+                    title: 'Arvand Academy — Official Logo Geometry & Grid System',
+                    subtitle: 'Concentric Arcs & Radial Tangents (Arvand - LOGO GEOMETRY & GRID SYSTEM.PNG)',
+                    src: '/assets/brand/arvand-logo-grid.png',
                   })
                 }
-                className="w-full bg-white p-6 sm:p-10 relative group cursor-pointer block"
+                className="w-full bg-white p-4 sm:p-8 relative group cursor-pointer block"
               >
-                <ConstructionGridDiagram className="w-full max-w-2xl mx-auto h-auto" />
+                <img
+                  src="/assets/brand/arvand-logo-grid.png"
+                  alt="Arvand Academy Official Logo Geometry & Grid System"
+                  className="w-full max-w-3xl mx-auto h-auto rounded-lg object-contain"
+                />
                 <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono bg-[#0F1115]/80 text-white opacity-0 group-hover:opacity-100 transition">
                   <Maximize2 className="w-3.5 h-3.5" />
                   Inspect Grid
@@ -808,7 +825,7 @@ export default function App() {
                   </p>
                 </div>
                 <div className="p-4 space-y-1">
-                  <p className="font-mono text-[11px] text-[#EA580C]">03 · RADIAL ARCS</p>
+                  <p className="font-mono text-[11px] text-[#EA580C]">03 · RADIAL ARCS (R1–R4)</p>
                   <h4 className="text-xs font-bold">
                     {lang === 'en' ? 'Parallel Internal Curves' : 'قوس‌های موازی داخلی'}
                   </h4>
@@ -817,6 +834,85 @@ export default function App() {
                       ? 'Lower orange panel edge and upper navy "Vav" arc share aligned radial tangents.'
                       : 'لبه پایینی بخش نارنجی و قوس بالایی حرف «و» سرمه‌ای هم‌راستای قوس‌های شعاعی هستند.'}
                   </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Official Emblem Interactive Surface Preview */}
+            <div className="surface-card overflow-hidden">
+              <div
+                className={`h-60 sm:h-64 flex items-center justify-center p-8 transition-colors duration-300 ${
+                  logoSurface === 'white'
+                    ? 'bg-white'
+                    : logoSurface === 'dark'
+                      ? 'bg-[#0F1115]'
+                      : 'bg-[#1E1B4B]'
+                }`}
+              >
+                <div className="w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-white p-3 shadow-md flex items-center justify-center">
+                  <img
+                    src="/assets/brand/arvand-logo.svg"
+                    alt="Arvand Academy Master Emblem Preview"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              </div>
+              <div className="px-5 py-4 border-t border-[var(--surface-border)] flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h4 className="text-sm font-bold">
+                    {lang === 'en' ? 'Official Master Emblem' : 'نشان اصلی و رسمی آکادمی'}
+                  </h4>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    {lang === 'en'
+                      ? 'Test circular badge contrast on Light, Matte Black, and Deep Navy backgrounds.'
+                      : 'بررسی کنتراست نشان روی پس‌زمینه‌های سفید، مشکی مات و سرمه‌ای عمیق.'}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-1.5" role="group" aria-label="Surface preview">
+                    <button
+                      type="button"
+                      onClick={() => setLogoSurface('white')}
+                      title="White surface"
+                      className={`w-5 h-5 rounded-full bg-white border border-black/20 cursor-pointer transition ${
+                        logoSurface === 'white' ? 'ring-2 ring-[#EA580C] ring-offset-2' : ''
+                      }`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setLogoSurface('dark')}
+                      title="Matte Black surface"
+                      className={`w-5 h-5 rounded-full bg-[#0F1115] border border-white/25 cursor-pointer transition ${
+                        logoSurface === 'dark' ? 'ring-2 ring-[#EA580C] ring-offset-2' : ''
+                      }`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setLogoSurface('navy')}
+                      title="Deep Navy surface"
+                      className={`w-5 h-5 rounded-full bg-[#1E1B4B] border border-white/25 cursor-pointer transition ${
+                        logoSurface === 'navy' ? 'ring-2 ring-[#EA580C] ring-offset-2' : ''
+                      }`}
+                    />
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <a
+                      href="/assets/brand/arvand-logo.svg"
+                      download="Arvand_Academy_Logo.svg"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono border border-[var(--surface-border)] hover:border-[#EA580C] hover:text-[#EA580C] transition"
+                    >
+                      <Download className="w-3 h-3" />
+                      SVG
+                    </a>
+                    <a
+                      href="/assets/brand/arvand-logo.png"
+                      download="Arvand_Academy_Logo.png"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono border border-[var(--surface-border)] hover:border-[#EA580C] hover:text-[#EA580C] transition"
+                    >
+                      <Download className="w-3 h-3" />
+                      PNG
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1460,6 +1556,39 @@ export default function App() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 {
+                  icon: Sparkles,
+                  tag: 'SVG · MASTER VECTOR',
+                  title: { en: 'Official Arvand Logo (SVG)', fa: 'لوگوی رسمی اروند (SVG)' },
+                  desc: {
+                    en: 'Scalable master vector file for digital, print, and large-format arena signage.',
+                    fa: 'فایل وکتور رسمی و بی‌نهایت مقیاس‌پذیر برای وب، چاپ و تابلوهای سالن.',
+                  },
+                  href: '/assets/brand/arvand-logo.svg',
+                  filename: 'Arvand_Academy_Logo.svg',
+                },
+                {
+                  icon: ImageIcon,
+                  tag: 'PNG · HIGH-RES',
+                  title: { en: 'Official Arvand Logo (PNG)', fa: 'لوگوی رسمی اروند (PNG)' },
+                  desc: {
+                    en: 'High-resolution transparent PNG ready for presentations, overlays, and social.',
+                    fa: 'فایل PNG باکیفیت آماده برای ارائه‌ها، شبکه‌های اجتماعی و گرافیک.',
+                  },
+                  href: '/assets/brand/arvand-logo.png',
+                  filename: 'Arvand_Academy_Logo.png',
+                },
+                {
+                  icon: Maximize2,
+                  tag: 'PNG · CONSTRUCTION GRID',
+                  title: { en: 'Logo Geometry & Grid System', fa: 'گرید هندسی و ساختاری لوگو' },
+                  desc: {
+                    en: 'Official concentric arcs and radial tangents (R1–R4) construction blueprint.',
+                    fa: 'نقشه رسمی قوس‌های هم‌مرکز و شعاع‌های ساختاری (R1–R4) لوگو.',
+                  },
+                  href: '/assets/brand/arvand-logo-grid.png',
+                  filename: 'Arvand_Logo_Geometry_Grid.png',
+                },
+                {
                   icon: Film,
                   tag: 'MP4 · 1080P',
                   title: { en: 'Logo Formation Motion', fa: 'ویدیوی موشن لوگو' },
@@ -1482,7 +1611,7 @@ export default function App() {
                   filename: 'arvand-tokens.css',
                 },
                 {
-                  icon: Sparkles,
+                  icon: ImageIcon,
                   tag: 'JPG · MACRO',
                   title: { en: 'Embroidered Emblem Reference', fa: 'مرجع ماکرو نشان گلدوزی‌شده' },
                   desc: {
@@ -1491,17 +1620,6 @@ export default function App() {
                   },
                   href: '/assets/images/emblem-macro.jpg',
                   filename: 'Arvand_Emblem_Embroidery_Macro.jpg',
-                },
-                {
-                  icon: ImageIcon,
-                  tag: 'JPG · HERO',
-                  title: { en: 'Hero Arena Key Visual', fa: 'تصویر کلیدی هیرو سالن' },
-                  desc: {
-                    en: 'Low-angle victory uppercut key visual for press and banners.',
-                    fa: 'تصویر کلیدی زاویه پایین برای بنرها، مطبوعات و اسپانسرها.',
-                  },
-                  href: '/assets/images/hero-uppercut.jpg',
-                  filename: 'Arvand_Hero_Uppercut.jpg',
                 },
               ].map((asset) => {
                 const Icon = asset.icon;
