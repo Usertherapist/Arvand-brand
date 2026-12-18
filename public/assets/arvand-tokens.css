@@ -1,0 +1,16 @@
+/* Arvand Academy — Official Brand Design Tokens */
+:root {
+  /* Primary Brand Colors */
+  --arvand-navy: #1E1B4B;        /* Deep Navy Blue - Authority, focus, core letterforms */
+  --arvand-orange: #EA580C;      /* Energetic Orange - Evolution of vintage yellow */
+
+  /* Neutral & Surface Colors */
+  --arvand-black: #0F1115;       /* Matte Black - Set B base & dark editorial sections */
+  --arvand-white: #FFFFFF;       /* Pure White - Emblem background & light sections */
+  --arvand-gray-grid: #6B7280;   /* Neutral Gray - Construction grid lines (50% opacity) */
+
+  /* Kit Accent Colors (Set B) */
+  --arvand-cyan-accent: #7DD3FC;  /* Light Blue/Cyan - Graphic band on front & back */
+  --arvand-red-accent: #DC2626;   /* Crimson Red - Collar, sleeve trim & number outlines */
+  --arvand-green-accent: #16A34A; /* Green Trim - Collar & cuff accent details */
+}

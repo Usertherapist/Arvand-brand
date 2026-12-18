@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Primary Brand Colors */
+  --arvand-navy: #1E1B4B;
+  --arvand-orange: #EA580C;
+
+  /* Neutral & Surface Colors */
+  --arvand-black: #0F1115;
+  --arvand-white: #FFFFFF;
+  --arvand-gray-grid: #6B7280;
+
+  /* Kit Accent Colors (Set B) */
+  --arvand-cyan-accent: #7DD3FC;
+  --arvand-red-accent: #DC2626;
+  --arvand-green-accent: #16A34A;
+
+  /* Light Mode Surfaces */
+  --surface-canvas: #F8F9FB;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #F3F4F6;
+  --surface-border: #E2E5EC;
+  --text-primary: #0F1115;
+  --text-secondary: #4B5563;
+  --text-tertiary: #6B7280;
+}
+
+.dark {
+  --surface-canvas: #0B0D12;
+  --surface-card: #12151E;
+  --surface-elevated: #1A1E2B;
+  --surface-border: #252A3A;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-tertiary: #64748B;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+  }
+
+  html[dir='rtl'] {
+    font-family: 'Vazirmatn', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.surface-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 1rem;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.surface-card:hover {
+  border-color: color-mix(in srgb, var(--arvand-orange) 35%, var(--surface-border));
+}
+
+.pinstripe-bg {
+  background-color: #0F1115;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
